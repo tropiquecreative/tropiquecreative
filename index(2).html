@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tropique Creative — Creative Direction Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#FBF4EC;--warm-white:#FEF9F3;--orchid:#75335d;--deep:#2D0F20;--bloom:#c5814f;--bloom-light:#d4956a;--petal:#debd79;--ink:#1C0814;--sage:#889a4c}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--ink);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:none}
+.cursor{width:8px;height:8px;background:var(--bloom);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s}
+.cursor-ring{width:36px;height:36px;border:1px solid var(--bloom);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);opacity:.5}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:28px 56px}
+.nav-logo{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--warm-white)}
+.nav-links{display:flex;gap:40px;list-style:none}
+.nav-links a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;transition:color .3s}
+.nav-links a:hover{color:rgba(255,255,255,.9)}
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;overflow:hidden}
+.hero-left{background:var(--deep);display:flex;flex-direction:column;justify-content:flex-end;padding:120px 56px 80px;position:relative;overflow:hidden}
+.hero-left::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 80%,rgba(197,129,79,.22) 0%,transparent 60%),radial-gradient(ellipse at 80% 10%,rgba(117,51,93,.4) 0%,transparent 55%)}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:var(--petal);margin-bottom:32px;position:relative;z-index:1;opacity:0;animation:fadeUp 1s .3s forwards}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(52px,5.5vw,88px);font-weight:300;line-height:1;letter-spacing:-.02em;color:var(--warm-white);position:relative;z-index:1;opacity:0;animation:fadeUp 1s .5s forwards}
+.hero-title em{font-style:italic;color:var(--bloom-light)}
+.hero-subtitle{margin-top:32px;font-size:15px;font-weight:300;color:rgba(255,255,255,.5);line-height:1.8;max-width:380px;position:relative;z-index:1;opacity:0;animation:fadeUp 1s .7s forwards}
+.hero-ctas{display:flex;gap:16px;margin-top:48px;flex-wrap:wrap;position:relative;z-index:1;opacity:0;animation:fadeUp 1s .9s forwards}
+.btn-primary{display:inline-block;padding:14px 28px;background:var(--bloom);color:var(--warm-white);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;font-weight:400;transition:background .3s,transform .2s}
+.btn-primary:hover{background:var(--bloom-light);transform:translateY(-2px)}
+.btn-secondary{display:inline-block;padding:13px 28px;border:1px solid rgba(255,255,255,.25);color:rgba(255,255,255,.7);font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .3s}
+.btn-secondary:hover{border-color:rgba(255,255,255,.6);color:white;transform:translateY(-2px)}
+.hero-right{background:var(--cream);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-right::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,rgba(222,189,121,.2) 0%,transparent 55%),radial-gradient(ellipse at 20% 80%,rgba(117,51,93,.12) 0%,transparent 55%)}
+.hero-visual{position:relative;z-index:1;text-align:center;opacity:0;animation:fadeIn 1.5s 1.1s forwards}
+.hero-world-label{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.3em;text-transform:uppercase;color:var(--orchid);opacity:.5;margin-bottom:28px}
+.worlds-orbit{position:relative;width:280px;height:280px;margin:0 auto}
+.orbit-ring{position:absolute;border-radius:50%;border:1px solid;top:50%;left:50%}
+.orbit-ring-1{width:100%;height:100%;border-color:rgba(117,51,93,.15);animation:spin 40s linear infinite;transform:translate(-50%,-50%)}
+.orbit-ring-2{width:72%;height:72%;border-color:rgba(197,129,79,.25);animation:spin 28s linear infinite reverse;transform:translate(-50%,-50%)}
+.orbit-ring-3{width:44%;height:44%;border-color:rgba(222,189,121,.35);animation:spin 18s linear infinite;transform:translate(-50%,-50%)}
+.orbit-center{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:64px;height:64px;background:var(--orchid);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.orbit-letter{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;font-style:italic;color:var(--petal)}
+.worlds-list{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.world-chip{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;padding:6px 14px;border:1px solid rgba(117,51,93,.2);color:var(--orchid);opacity:.55;border-radius:20px;transition:opacity .3s,border-color .3s}
+.world-chip:hover{opacity:1;border-color:var(--bloom)}
+.intro-strip{background:var(--orchid);padding:18px 0;overflow:hidden}
+.marquee-track{display:flex;gap:48px;animation:marquee 20s linear infinite;width:max-content}
+.marquee-item{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--petal);opacity:.8;white-space:nowrap;flex-shrink:0}
+.about{padding:120px 56px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--bloom);margin-bottom:32px;opacity:.85;display:block}
+.about-statement{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,52px);font-weight:300;line-height:1.15;color:var(--orchid);letter-spacing:-.01em}
+.about-statement em{font-style:italic;color:var(--bloom)}
+.about-right p{font-size:15px;line-height:1.9;color:var(--ink);opacity:.72;margin-bottom:24px}
+.about-right strong{font-weight:400;color:var(--orchid)}
+.differentiators{margin-top:48px}
+.diff-row{display:flex;gap:20px;padding:20px 0;border-top:1px solid rgba(117,51,93,.12);align-items:baseline}
+.diff-row:last-child{border-bottom:1px solid rgba(117,51,93,.12)}
+.diff-index{font-family:'DM Mono',monospace;font-size:9px;color:var(--bloom);opacity:.7;flex-shrink:0}
+.diff-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:400;color:var(--orchid)}
+.journeys{background:var(--deep);padding:120px 56px;position:relative;overflow:hidden}
+.journeys::before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(197,129,79,.1) 0%,transparent 60%);pointer-events:none}
+.journeys-header{margin-bottom:80px;display:flex;justify-content:space-between;align-items:flex-end;position:relative;z-index:1}
+.journeys-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,64px);font-weight:300;color:var(--warm-white);line-height:1.1;letter-spacing:-.02em}
+.journeys-title em{font-style:italic;color:var(--petal)}
+.journeys-header-right{font-size:14px;color:rgba(255,255,255,.3);max-width:260px;text-align:right;line-height:1.7}
+.journey-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;position:relative;z-index:1}
+.journey-card{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);padding:48px 40px;position:relative;overflow:hidden;transition:background .4s,border-color .4s;cursor:none}
+.journey-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.journey-card:nth-child(1)::before{background:var(--petal)}
+.journey-card:nth-child(2)::before{background:var(--bloom)}
+.journey-card:nth-child(3)::before{background:var(--orchid)}
+.journey-card:hover::before{transform:scaleX(1)}
+.journey-card:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12)}
+.j-num{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.25em;color:rgba(255,255,255,.2);margin-bottom:32px}
+.j-name{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--petal);margin-bottom:12px;opacity:.8}
+.j-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:400;color:var(--warm-white);line-height:1.2;margin-bottom:20px}
+.j-tagline{font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:rgba(255,255,255,.4);margin-bottom:32px;line-height:1.5}
+.j-list{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:32px}
+.j-list li{font-size:13px;color:rgba(255,255,255,.55);padding-left:18px;position:relative;line-height:1.5}
+.j-list li::before{content:'→';position:absolute;left:0;color:var(--bloom);opacity:.6;font-size:11px}
+.j-divider{height:1px;background:rgba(255,255,255,.07);margin:28px 0}
+.j-outcome{font-size:12px;color:rgba(255,255,255,.35);line-height:1.6;margin-bottom:8px}
+.j-outcome strong{color:rgba(255,255,255,.6);font-weight:400}
+.j-price{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:300;color:var(--petal);margin:20px 0 8px}
+.j-price span{font-size:14px;color:rgba(255,255,255,.3);font-family:'Jost',sans-serif;font-weight:300}
+.j-perfect{margin-bottom:32px}
+.j-perfect-label{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.22);margin-bottom:10px}
+.j-perfect ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.j-perfect li{font-size:12px;color:rgba(255,255,255,.4);padding-left:14px;position:relative}
+.j-perfect li::before{content:'·';position:absolute;left:0;color:var(--petal);opacity:.5}
+.btn-j{display:block;width:100%;text-align:center;padding:14px 24px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;transition:all .3s;margin-top:8px}
+.btn-j-primary{background:var(--bloom);color:var(--warm-white)}
+.btn-j-primary:hover{background:var(--bloom-light)}
+.btn-j-ghost{border:1px solid rgba(255,255,255,.15);color:rgba(255,255,255,.5)}
+.btn-j-ghost:hover{border-color:var(--bloom);color:rgba(255,255,255,.85)}
+.how{padding:120px 56px;background:var(--warm-white)}
+.how-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,60px);font-weight:300;color:var(--orchid);letter-spacing:-.01em;line-height:1.1;margin-bottom:72px}
+.how-title em{font-style:italic;color:var(--bloom)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr)}
+.step{padding:40px 32px;border-right:1px solid rgba(117,51,93,.1)}
+.step:last-child{border-right:none}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:72px;font-weight:300;color:var(--orchid);opacity:.07;line-height:1;margin-bottom:-16px}
+.step-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:400;color:var(--orchid);margin-bottom:12px;line-height:1.2}
+.step-body{font-size:13px;color:var(--ink);opacity:.6;line-height:1.75}
+.manifesto-section{padding:0 56px 120px;background:var(--warm-white)}
+.manifesto-inner{background:var(--orchid);padding:80px;position:relative;overflow:hidden}
+.manifesto-inner::before{content:'WORLDS';position:absolute;top:-20px;right:-20px;font-family:'Cormorant Garamond',serif;font-size:160px;font-weight:300;color:rgba(255,255,255,.04);letter-spacing:.1em;pointer-events:none;white-space:nowrap}
+.manifesto-quote{font-family:'Cormorant Garamond',serif;font-size:clamp(24px,3vw,42px);font-weight:300;font-style:italic;color:var(--warm-white);line-height:1.4;max-width:720px;position:relative;z-index:1}
+.manifesto-quote em{color:var(--petal);font-style:normal}
+.manifesto-attr{margin-top:32px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;color:rgba(255,255,255,.35);position:relative;z-index:1}
+footer{background:var(--deep);padding:80px 56px 40px}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:40px}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:300;font-style:italic;color:var(--petal)}
+.footer-tagline{font-size:13px;color:rgba(255,255,255,.3);margin-top:8px;max-width:320px;line-height:1.7}
+.footer-ctas{display:flex;flex-direction:column;gap:14px;align-items:flex-end}
+.footer-link{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--bloom);text-decoration:none;opacity:.7;transition:opacity .3s}
+.footer-link:hover{opacity:1}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center}
+.footer-copy{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;color:rgba(255,255,255,.2)}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.12s}.d2{transition-delay:.24s}.d3{transition-delay:.36s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(max-width:900px){
+  nav{padding:24px 24px}.nav-links{display:none}
+  .hero{grid-template-columns:1fr}.hero-left{min-height:100vh;padding:100px 28px 80px}.hero-right{display:none}
+  .about{grid-template-columns:1fr;gap:48px;padding:72px 28px}
+  .journeys{padding:72px 28px}.journeys-header{flex-direction:column;gap:24px;align-items:flex-start}.journeys-header-right{text-align:left}
+  .journey-cards{grid-template-columns:1fr}
+  .how{padding:72px 28px}.steps{grid-template-columns:1fr 1fr}.step{border-right:none;border-bottom:1px solid rgba(117,51,93,.1)}.step:last-child{border-bottom:none}
+  .manifesto-section{padding:0 28px 72px}.manifesto-inner{padding:48px 32px}
+  footer{padding:56px 28px 32px}.footer-top{flex-direction:column;gap:32px}.footer-ctas{align-items:flex-start}.footer-bottom{flex-direction:column;gap:12px;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="ring"></div>
+<nav>
+  <div class="nav-logo">Tropique Creative</div>
+  <ul class="nav-links">
+    <li><a href="#journeys">Journeys</a></li>
+    <li><a href="#how">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Creative Direction Studio</div>
+    <h1 class="hero-title">Defining<br>your<br><em>creative</em><br>world.</h1>
+    <p class="hero-subtitle">Creative direction for wellness &amp; lifestyle founders ready to find their visual voice.</p>
+    <div class="hero-ctas">
+      <a href="brand-world-finder.html" class="btn-primary">&#8595; Find Your Brand World</a>
+      <a href="https://calendly.com/tropiquecreative/30min" target="_blank" class="btn-secondary">Book Free Audit</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-visual">
+      <div class="hero-world-label">Your brand lives somewhere</div>
+      <div class="worlds-orbit">
+        <div class="orbit-ring orbit-ring-1"></div>
+        <div class="orbit-ring orbit-ring-2"></div>
+        <div class="orbit-ring orbit-ring-3"></div>
+        <div class="orbit-center"><span class="orbit-letter">W</span></div>
+      </div>
+      <div class="worlds-list">
+        <span class="world-chip">Sunset</span>
+        <span class="world-chip">Forest</span>
+        <span class="world-chip">Atelier</span>
+        <span class="world-chip">Ocean</span>
+        <span class="world-chip">City</span>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="intro-strip">
+  <div class="marquee-track">
+    <span class="marquee-item">Brand Creative Direction</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">Visual Content Strategy</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">Creative Strategy Sessions</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">WORLDS Framework</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">Fashion &amp; Wellness Brands</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">Brand Creative Direction</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">Visual Content Strategy</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">Creative Strategy Sessions</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">WORLDS Framework</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+    <span class="marquee-item">Fashion &amp; Wellness Brands</span><span class="marquee-item">&nbsp;·&nbsp;</span>
+  </div>
+</div>
+<section class="about">
+  <div class="about-left reveal">
+    <span class="eyebrow">What I do</span>
+    <div class="about-statement">I don't build brands.<br>I find the <em>world</em><br>they already live in.</div>
+  </div>
+  <div class="about-right reveal d1">
+    <p>Most small brands look scattered — not because they lack taste, but because they've never had <strong>direction</strong>. They produce content, brief designers, and still feel like they could be anyone.</p>
+    <p>I'm Nina, founder of Tropique Creative. I work with fashion and wellness founders to define the creative universe of their brand — its visual language, emotional tone, and aesthetic identity — so that every piece of content they produce feels coherent, intentional, and unmistakably theirs.</p>
+    <div class="differentiators">
+      <div class="diff-row"><span class="diff-index">01</span><span class="diff-text">The WORLDS Framework — your brand cosmology</span></div>
+      <div class="diff-row"><span class="diff-index">02</span><span class="diff-text">Direction before execution — strategy first</span></div>
+      <div class="diff-row"><span class="diff-index">03</span><span class="diff-text">A gaze shaped by Latin America, Australia &amp; South East Asia</span></div>
+    </div>
+  </div>
+</section>
+<section class="journeys" id="journeys">
+  <div class="journeys-header reveal">
+    <div>
+      <span class="eyebrow">Services</span>
+      <h2 class="journeys-title">Three<br><em>Journeys</em></h2>
+    </div>
+    <div class="journeys-header-right">Every brand is at a different stage. Choose the journey that meets you where you are.</div>
+  </div>
+  <div class="journey-cards">
+    <div class="journey-card reveal">
+      <div class="j-num">Journey 01</div>
+      <div class="j-name">Find Your World</div>
+      <div class="j-title">Creative Strategy Session</div>
+      <div class="j-tagline">Not sure where to start? Let's find your brand world.</div>
+      <ul class="j-list">
+        <li>Where your brand lives — aesthetically + emotionally</li>
+        <li>Your visual direction</li>
+        <li>Clear, actionable next steps</li>
+      </ul>
+      <div class="j-divider"></div>
+      <div class="j-outcome"><strong>You leave with:</strong> Mood board, palette direction, action plan PDF</div>
+      <div class="j-price">$300 <span>/ single session</span></div>
+      <div class="j-price" style="font-size:18px;margin-top:0">$800 <span>/ 4 sessions</span></div>
+      <div class="j-perfect">
+        <div class="j-perfect-label">Perfect for</div>
+        <ul>
+          <li>Validating your brand direction</li>
+          <li>Getting unstuck on visual decisions</li>
+          <li>Testing fit before a bigger project</li>
+        </ul>
+      </div>
+      <a href="https://calendly.com/tropiquecreative/30min" target="_blank" class="btn-j btn-j-primary">Book Session</a>
+    </div>
+    <div class="journey-card reveal d1">
+      <div class="j-num">Journey 02</div>
+      <div class="j-name">Build Your Content World</div>
+      <div class="j-title">Visual Content Strategy</div>
+      <div class="j-tagline">Your brand has a voice. Let's make it visible.</div>
+      <ul class="j-list">
+        <li>Content audit — what's working, what's not</li>
+        <li>Monthly mood boards (3 months of guidance)</li>
+        <li>Color palettes + content templates</li>
+        <li>Photography direction guide</li>
+        <li>2 calls/month for pivots + support</li>
+      </ul>
+      <div class="j-divider"></div>
+      <div class="j-outcome"><strong>You leave with:</strong> Clear visual language, 3 months of direction</div>
+      <div class="j-price">$1,500</div>
+      <div class="j-perfect">
+        <div class="j-perfect-label">Perfect for</div>
+        <ul>
+          <li>Consistent content that feels cohesive</li>
+          <li>Photography direction without hiring a photographer</li>
+          <li>Showing up confidently on brand</li>
+        </ul>
+      </div>
+      <a href="https://calendly.com/tropiquecreative/30min" target="_blank" class="btn-j btn-j-ghost">Learn More</a>
+    </div>
+    <div class="journey-card reveal d2">
+      <div class="j-num">Journey 03</div>
+      <div class="j-name">Build Your Brand World</div>
+      <div class="j-title">Brand Creative Direction</div>
+      <div class="j-tagline">Ready to build your brand from essence to visual identity?</div>
+      <ul class="j-list">
+        <li>Brand strategy framework — positioning, essence, voice</li>
+        <li>3 mood board concepts to explore directions</li>
+        <li>Color palette + typography direction</li>
+        <li>Visual guidelines PDF — your brand bible</li>
+        <li>Content strategy integration</li>
+        <li>3 intensive calls + email support</li>
+      </ul>
+      <div class="j-divider"></div>
+      <div class="j-outcome"><strong>You leave with:</strong> Complete brand direction, ready for execution</div>
+      <div class="j-price">$2,200</div>
+      <div class="j-perfect">
+        <div class="j-perfect-label">Perfect for</div>
+        <ul>
+          <li>Launching or rebranding</li>
+          <li>A brand that matches your quality</li>
+          <li>Complete visual clarity</li>
+        </ul>
+      </div>
+      <a href="https://calendly.com/tropiquecreative/30min" target="_blank" class="btn-j btn-j-ghost">Learn More</a>
+    </div>
+  </div>
+</section>
+<section class="how" id="how">
+  <span class="eyebrow reveal">The Process</span>
+  <h2 class="how-title reveal">How a <em>journey</em> works</h2>
+  <div class="steps">
+    <div class="step reveal"><div class="step-num">1</div><div class="step-title">Discovery Call</div><div class="step-body">We meet for 30 minutes. I listen. You tell me where your brand is and where you want it to go. No pitch. No pressure.</div></div>
+    <div class="step reveal d1"><div class="step-num">2</div><div class="step-title">Find the World</div><div class="step-body">Through the WORLDS framework, I identify the aesthetic universe your brand lives in — its essence, tone, visual language.</div></div>
+    <div class="step reveal d2"><div class="step-num">3</div><div class="step-title">Build the Direction</div><div class="step-body">Depending on your journey, I develop mood boards, strategy, guidelines, or a full brand direction. Always rooted in your world, never borrowed from another.</div></div>
+    <div class="step reveal d3"><div class="step-num">4</div><div class="step-title">You Execute with Clarity</div><div class="step-body">You walk away knowing exactly how your brand looks, feels, and speaks. Brief anyone. Make any creative decision. Your world is yours.</div></div>
+  </div>
+</section>
+<section class="manifesto-section">
+  <div class="manifesto-inner reveal">
+    <div class="manifesto-quote">"Every brand belongs to a world. My job is to find it, name it, and give you the tools to <em>live inside it</em> — consistently, confidently, and completely your own."</div>
+    <div class="manifesto-attr">— Nina, Tropique Creative</div>
+  </div>
+</section>
+<footer id="contact">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Tropique Creative</div>
+      <div class="footer-tagline">Creative direction for fashion and wellness brands ready to find their visual voice.</div>
+    </div>
+    <div class="footer-ctas">
+      <a href="brand-world-finder.html" class="footer-link">&#8595; Find Your Brand World</a>
+      <a href="https://calendly.com/tropiquecreative/30min" target="_blank" class="footer-link">Book a Free Audit &#8594;</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">&#169; 2026 Tropique Creative &middot; Kuala Lumpur</div>
+    <div class="footer-copy">Creative Direction for Fashion &amp; Wellness</div>
+  </div>
+</footer>
+<script>
+const cursor=document.getElementById('cursor'),ring=document.getElementById('ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px';});
+(function loop(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop);})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='16px';cursor.style.height='16px';ring.style.width='52px';ring.style.height='52px';});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='8px';cursor.style.height='8px';ring.style.width='36px';ring.style.height='36px';});
+});
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');});},{threshold:.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>

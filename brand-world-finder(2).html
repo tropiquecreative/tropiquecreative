@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand World Finder — Tropique Creative</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #F5F0E8;
+  --warm-white: #FDF8F2;
+  --burgundy: #A10702;
+  --deep: #550527;
+  --orange: #FAA613;
+  --orange-light: #FBB83A;
+  --cocoa: #2A0F0A;
+  --sage: #688E26;
+  --ink: #1A0A05;
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--deep);
+  color: var(--warm-white);
+  font-family: 'Jost', sans-serif;
+  font-weight: 300;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 10% 20%, rgba(250,166,19,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(161,7,2,0.2) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* HEADER */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 24px 48px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.8;
+  text-decoration: none;
+}
+.header-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+/* PROGRESS BAR */
+.progress-bar-wrap {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: rgba(255,255,255,0.08);
+  z-index: 200;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--orange);
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+/* SCREENS */
+.screen {
+  display: none;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+.screen.active { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+
+/* COVER */
+.cover {
+  text-align: center;
+  padding: 120px 48px 80px;
+  max-width: 700px;
+  margin: 0 auto;
+  animation: fadeUp 1s 0.2s both;
+}
+
+.cover-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.8;
+  margin-bottom: 32px;
+}
+
+.cover-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 8vw, 96px);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--warm-white);
+  margin-bottom: 16px;
+}
+.cover-title em { font-style: italic; color: var(--orange-light); }
+
+.cover-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-style: italic;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 48px;
+  line-height: 1.5;
+}
+
+.cover-meta {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  margin-bottom: 56px;
+}
+.cover-meta-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+}
+
+.btn-start {
+  display: inline-block;
+  padding: 18px 48px;
+  background: var(--orange);
+  color: var(--cocoa);
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.2s;
+}
+.btn-start:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+/* QUESTION SCREEN */
+.question-screen {
+  width: 100%;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 100px 48px 80px;
+}
+
+.q-header {
+  margin-bottom: 48px;
+}
+.q-counter {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.7;
+  margin-bottom: 24px;
+}
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 300;
+  line-height: 1.2;
+  color: var(--warm-white);
+  letter-spacing: -0.01em;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 28px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  cursor: pointer;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+.option::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0;
+  background: var(--orange);
+  opacity: 0.08;
+  transition: width 0.3s;
+}
+.option:hover::before { width: 100%; }
+.option:hover { border-color: rgba(250,166,19,0.4); }
+.option.selected {
+  border-color: var(--orange);
+  background: rgba(250,166,19,0.1);
+}
+.option.selected::before { width: 100%; opacity: 0.12; }
+
+.option-letter {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  opacity: 0.6;
+  flex-shrink: 0;
+  width: 20px;
+}
+.option.selected .option-letter { opacity: 1; }
+
+.option-text {
+  font-size: 15px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.4;
+}
+.option.selected .option-text { color: rgba(255,255,255,0.95); }
+
+.q-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40px;
+}
+
+.btn-next {
+  padding: 14px 36px;
+  background: var(--orange);
+  color: var(--cocoa);
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 400;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s;
+  opacity: 0.4;
+  pointer-events: none;
+}
+.btn-next.enabled { opacity: 1; pointer-events: all; }
+.btn-next.enabled:hover { background: var(--orange-light); transform: translateY(-2px); }
+
+.btn-back {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.3);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s;
+}
+.btn-back:hover { color: rgba(255,255,255,0.7); }
+
+/* CALCULATING */
+.calculating {
+  text-align: center;
+  padding: 80px 48px;
+  animation: fadeIn 0.5s both;
+}
+.calc-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.7;
+  margin-bottom: 32px;
+}
+.calc-words {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(32px, 5vw, 64px);
+  font-weight: 300;
+  font-style: italic;
+  color: rgba(255,255,255,0.15);
+  line-height: 1.2;
+  overflow: hidden;
+}
+.calc-words span {
+  display: block;
+  animation: slideWorlds 3s ease forwards;
+}
+
+/* EMAIL GATE */
+.email-gate{width:100%;max-width:560px;margin:0 auto;padding:100px 48px 80px;text-align:center;animation:fadeUp 0.8s 0.2s both}
+.eg-eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.3);margin-bottom:24px}
+.eg-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,8vw,80px);font-weight:300;line-height:1;letter-spacing:-.02em;color:var(--warm-white);margin-bottom:24px}
+.eg-title em{font-style:italic;color:var(--petal)}
+.eg-sub{font-size:15px;color:rgba(255,255,255,.45);line-height:1.7;margin-bottom:48px;max-width:400px;margin-left:auto;margin-right:auto}
+.eg-form-wrap{display:flex;flex-direction:column;gap:12px}
+.eg-input{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.15);color:var(--warm-white);font-family:'Jost',sans-serif;font-size:15px;font-weight:300;padding:16px 20px;outline:none;transition:border-color .3s;width:100%}
+.eg-input::placeholder{color:rgba(255,255,255,.3)}
+.eg-input:focus{border-color:var(--bloom)}
+.eg-btn{padding:18px 32px;background:var(--bloom);color:var(--warm-white);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.25em;text-transform:uppercase;font-weight:400;border:none;cursor:pointer;transition:background .3s,transform .2s;margin-top:8px}
+.eg-btn:hover{background:var(--bloom-light);transform:translateY(-2px)}
+.eg-privacy{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.15em;color:rgba(255,255,255,.2);margin-top:8px}
+
+/* RESULTS */
+.result-screen {
+  width: 100%;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 100px 48px 80px;
+  animation: fadeUp 0.8s 0.2s both;
+}
+
+.result-eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.35);
+  margin-bottom: 16px;
+}
+
+.result-lives-in {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 12px;
+}
+
+.result-world-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(56px, 9vw, 112px);
+  font-weight: 300;
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  margin-bottom: 40px;
+}
+
+.result-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--orange);
+  opacity: 0.5;
+  margin-bottom: 40px;
+}
+
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  margin-bottom: 48px;
+}
+
+.result-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 32px;
+}
+.result-card-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.7;
+  margin-bottom: 16px;
+}
+
+/* ESSENCE */
+.essence-words {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.essence-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--warm-white);
+  line-height: 1.1;
+}
+
+/* PALETTE */
+.palette-swatches {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.swatch {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.palette-desc {
+  font-size: 13px;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.6;
+}
+
+/* MOOD BOARD */
+.mood-board {
+  grid-column: 1 / -1;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 32px;
+}
+.mood-tiles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  margin-top: 16px;
+}
+.mood-tile {
+  aspect-ratio: 1;
+  border-radius: 2px;
+  position: relative;
+  overflow: hidden;
+}
+.mood-tile-label {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  padding: 6px 8px;
+  font-family: 'DM Mono', monospace;
+  font-size: 7px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: rgba(0,0,0,0.4);
+  color: rgba(255,255,255,0.7);
+}
+
+/* CONTENT DIRECTION */
+.content-full {
+  grid-column: 1 / -1;
+}
+.content-body {
+  font-size: 15px;
+  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+}
+.content-body strong { color: rgba(255,255,255,0.9); font-weight: 400; }
+
+/* NEXT STEPS */
+.next-steps {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-left: 3px solid var(--orange);
+  padding: 40px;
+  margin-bottom: 40px;
+}
+.next-steps-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--orange);
+  margin-bottom: 24px;
+  opacity: 0.8;
+}
+
+.next-steps-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.next-option {
+  display: block;
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,0.1);
+  text-decoration: none;
+  transition: all 0.3s;
+  background: rgba(255,255,255,0.02);
+}
+.next-option:hover { border-color: var(--orange); background: rgba(250,166,19,0.06); transform: translateY(-2px); }
+
+.next-option-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+  opacity: 0.7;
+  margin-bottom: 10px;
+  display: block;
+}
+.next-option-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--warm-white);
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.next-option-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.6;
+}
+.next-option-cta {
+  display: block;
+  margin-top: 16px;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--orange);
+}
+
+.retake-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.25);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.3s;
+  display: block;
+  margin: 0 auto;
+}
+.retake-btn:hover { color: rgba(255,255,255,0.6); }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes slideWorlds {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(-400%); }
+}
+
+/* MOBILE */
+@media (max-width: 640px) {
+  .site-header { padding: 20px 24px; }
+  .cover { padding: 100px 24px 60px; }
+  .question-screen { padding: 100px 24px 60px; }
+  .result-screen { padding: 100px 24px 60px; }
+  .result-grid { grid-template-columns: 1fr; }
+  .next-steps-options { grid-template-columns: 1fr; }
+  .mood-tiles { grid-template-columns: repeat(3, 1fr); }
+  .cover-meta { flex-direction: column; gap: 8px; align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressBar"></div></div>
+
+<header class="site-header">
+  <a href="#" class="logo">Tropique Creative</a>
+  <span class="header-label">Brand World Finder</span>
+</header>
+
+<!-- COVER -->
+<div class="screen active" id="screen-cover">
+  <div class="cover">
+    <div class="cover-eyebrow">A Tropique Creative Experience</div>
+    <h1 class="cover-title">Brand<br><em>World</em><br>Finder</h1>
+    <p class="cover-subtitle">Discover where your brand lives —<br>and what that means for your visual identity.</p>
+    <div class="cover-meta">
+      <span class="cover-meta-item">10 questions</span>
+      <span class="cover-meta-item">·</span>
+      <span class="cover-meta-item">5 minutes</span>
+      <span class="cover-meta-item">·</span>
+      <span class="cover-meta-item">Free</span>
+    </div>
+    <button class="btn-start" onclick="startQuiz()">Find My World →</button>
+  </div>
+</div>
+
+<!-- QUESTION SCREEN -->
+<div class="screen" id="screen-question">
+  <div class="question-screen">
+    <div class="q-header">
+      <div class="q-counter" id="qCounter">Question 1 of 10</div>
+      <div class="q-text" id="qText"></div>
+    </div>
+    <div class="options" id="optionsContainer"></div>
+    <div class="q-nav">
+      <button class="btn-back" id="btnBack" onclick="prevQuestion()">← Back</button>
+      <button class="btn-next" id="btnNext" onclick="nextQuestion()">Continue →</button>
+    </div>
+  </div>
+</div>
+
+<!-- CALCULATING -->
+<div class="screen" id="screen-calculating">
+  <div class="calculating">
+    <div class="calc-label">Reading your brand energy...</div>
+    <div class="calc-words">
+      <span id="calcWord">Sunset · Forest · Atelier · Ocean · City</span>
+    </div>
+  </div>
+</div>
+
+<!-- EMAIL GATE -->
+<div class="screen" id="screen-email">
+  <div class="email-gate">
+    <div class="email-gate-inner">
+      <div class="eg-eyebrow">Your world has been found</div>
+      <h2 class="eg-title">Your world<br>is <em>ready.</em></h2>
+      <p class="eg-sub">Enter your details to reveal your brand world — and receive a personalized guide to your visual identity.</p>
+      <div class="eg-form-wrap">
+        <input type="text" id="egName" placeholder="Your first name" class="eg-input">
+        <input type="email" id="egEmail" placeholder="Your email" class="eg-input">
+        <button class="eg-btn" onclick="submitEmail()">Reveal My World →</button>
+        <p class="eg-privacy">No spam. Just your brand world and how to use it.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- RESULT -->
+<div class="screen" id="screen-result">
+  <div class="result-screen" id="resultContent"></div>
+</div>
+
+<script>
+const CALENDLY = 'https://calendly.com/tropiquecreative/30min';
+
+// S=Sunset, F=Forest, A=Atelier, O=Ocean, C=City
+const questions = [
+  {
+    text: "If your brand were a time of day, it would be:",
+    options: [
+      { text: "Golden hour — warm, glowing, unhurried", world: 'S' },
+      { text: "Early morning — quiet, dewy, before the world wakes", world: 'F' },
+      { text: "Midday — precise, clear, nothing hidden", world: 'A' },
+      { text: "Late afternoon by the water — soft light, open horizon", world: 'O' },
+      { text: "Midnight — electric, alive, something about to happen", world: 'C' }
+    ]
+  },
+  {
+    text: "Your dream client walks into a space that feels like your brand. What does she see?",
+    options: [
+      { text: "Terracotta walls, dried flowers, vintage mirrors, warm candlelight", world: 'S' },
+      { text: "Wood floors, linen curtains, plants everywhere, a cup of tea on the table", world: 'F' },
+      { text: "Marble surfaces, white walls, one perfect object on a shelf", world: 'A' },
+      { text: "Bleached wood, sea glass, white linen, a window open to the breeze", world: 'O' },
+      { text: "Industrial textures, bold type on the wall, coffee in hand, things happening", world: 'C' }
+    ]
+  },
+  {
+    text: "Your brand's Instagram feed at its best would make someone feel:",
+    options: [
+      { text: "Warm and nostalgic — like a memory of a really good day", world: 'S' },
+      { text: "Calm and grounded — like they can finally exhale", world: 'F' },
+      { text: "Inspired and refined — like they just walked through a gallery", world: 'A' },
+      { text: "Free and expansive — like there's space to breathe", world: 'O' },
+      { text: "Energised and sharp — like they're ready to move", world: 'C' }
+    ]
+  },
+  {
+    text: "Which word does NOT belong with your brand?",
+    options: [
+      { text: "Cold, minimal, distant, grey", world: 'S' },
+      { text: "Rushed, urban, synthetic, loud", world: 'F' },
+      { text: "Chaotic, maximalist, unedited, impulsive", world: 'A' },
+      { text: "Heavy, structured, masculine, dark", world: 'O' },
+      { text: "Slow, rustic, soft, nostalgic", world: 'C' }
+    ]
+  },
+  {
+    text: "When you think about the texture of your brand, you reach for:",
+    options: [
+      { text: "Rough linen, aged leather, terracotta pottery", world: 'S' },
+      { text: "Moss, bark, unbleached cotton, stone", world: 'F' },
+      { text: "Smooth marble, matte paper, brushed metal", world: 'A' },
+      { text: "Sea glass, soft sand, worn driftwood, salt air", world: 'O' },
+      { text: "Concrete, glass, neon, matte black steel", world: 'C' }
+    ]
+  },
+  {
+    text: "Your brand is a woman. She walks into a room and people notice because:",
+    options: [
+      { text: "She radiates warmth — she makes everyone feel seen", world: 'S' },
+      { text: "She's deeply grounded — her presence makes the room quieter", world: 'F' },
+      { text: "She's precise and effortless — everything she does is intentional", world: 'A' },
+      { text: "She seems free — untethered, light, like she knows something others don't", world: 'O' },
+      { text: "She's electric — she moves fast and everyone wants to know what she's working on", world: 'C' }
+    ]
+  },
+  {
+    text: "Which color palette feels most like the inside of your brand?",
+    options: [
+      { text: "Burnt orange, dusty rose, gold, deep terracotta", world: 'S' },
+      { text: "Olive, sage, warm brown, soft cream, forest green", world: 'F' },
+      { text: "Ivory, charcoal, warm white, a single sharp accent", world: 'A' },
+      { text: "Sandy white, pale blue, aqua, bleached taupe", world: 'O' },
+      { text: "Near-black, slate, a bold accent — lime, cobalt, or red", world: 'C' }
+    ]
+  },
+  {
+    text: "Your brand's voice sounds like:",
+    options: [
+      { text: "A conversation with a close friend — honest, warm, a little poetic", world: 'S' },
+      { text: "Quiet wisdom — thoughtful, unhurried, rooted in something real", world: 'F' },
+      { text: "Precise and confident — every word earns its place", world: 'A' },
+      { text: "Open and flowing — it asks questions, invites space", world: 'O' },
+      { text: "Direct and energised — says what it means and moves on", world: 'C' }
+    ]
+  },
+  {
+    text: "Which of these brands or references feels closest to your energy?",
+    options: [
+      { text: "Flamingo Estate, Parachute Home, early Glossier", world: 'S' },
+      { text: "Aesop, Wild, Net Sustain, Birkenstock editorial", world: 'F' },
+      { text: "The Row, Bottega Veneta (quiet era), COS", world: 'A' },
+      { text: "Ouai, Frank Body, Sol de Janeiro, Vacation SPF", world: 'O' },
+      { text: "Jacquemus campaigns, Highsnobiety, early Balenciaga editorial", world: 'C' }
+    ]
+  },
+  {
+    text: "The deepest truth your brand believes in is:",
+    options: [
+      { text: "That warmth and beauty are the same thing", world: 'S' },
+      { text: "That slowing down is the most radical act", world: 'F' },
+      { text: "That true quality needs nothing to prove itself", world: 'A' },
+      { text: "That freedom is the real luxury", world: 'O' },
+      { text: "That momentum is its own kind of magic", world: 'C' }
+    ]
+  }
+];
+
+const WORLDS = {
+  S: {
+    name: 'THE SUNSET',
+    color: '#C8541A',
+    nameColor: '#FAA613',
+    essence: ['Warm.', 'Grateful.', 'Unapologetic.'],
+    palette: {
+      swatches: ['#C8541A','#B8892A','#E8A87C','#4A1219','#F5DFC0'],
+      desc: 'Burnt orange, dusty gold, terracotta blush, deep wine, warm cream — your palette is dusk made tangible.'
+    },
+    moodTiles: [
+      { bg: '#C8541A', label: 'Terracotta' },
+      { bg: '#B8892A', label: 'Gold dusk' },
+      { bg: '#E8A87C', label: 'Blush sand' },
+      { bg: '#4A1219', label: 'Deep wine' },
+      { bg: '#F5DFC0', label: 'Warm cream' },
+    ],
+    content: `Your brand thrives in <strong>golden hour light, slow rituals, and the texture of something real</strong>. Think: hands holding a handmade ceramic mug, late afternoon light through sheer curtains, a table set with intention. Your content should feel unhurried, warm, and honest — like a Sunday morning that lasts all week. Avoid harsh flash photography, cold whites, and anything that feels manufactured. You shoot at dusk, not noon.`,
+    nextA: { title: 'Go Deeper in a Strategy Session', desc: 'Loved finding your world? Let\'s spend an hour exploring what Sunset means for your visual language, content direction, and brand positioning.', tag: 'Journey 01 · $300' },
+    nextB: { title: 'Build Your Full Brand World', desc: 'Ready to go all in? We\'ll develop your complete Sunset brand — mood boards, palette, voice, and visual guidelines.', tag: 'Journey 03 · $2,200' }
+  },
+  F: {
+    name: 'THE FOREST',
+    color: '#4A6741',
+    nameColor: '#7EB575',
+    essence: ['Grounded.', 'Intentional.', 'Alive.'],
+    palette: {
+      swatches: ['#4A6741','#8B7355','#C4B99A','#2A3D1F','#EDE8DC'],
+      desc: 'Forest green, warm bark, aged linen, deep moss, natural cream — your palette is the earth after rain.'
+    },
+    moodTiles: [
+      { bg: '#4A6741', label: 'Moss' },
+      { bg: '#8B7355', label: 'Warm bark' },
+      { bg: '#C4B99A', label: 'Aged linen' },
+      { bg: '#2A3D1F', label: 'Deep forest' },
+      { bg: '#EDE8DC', label: 'Natural' },
+    ],
+    content: `Your brand lives in <strong>slow mornings, handmade things, and the radical act of doing less but better</strong>. Think: botanicals on a windowsill, unbleached packaging, ingredients you can pronounce. Your content should feel considered and quiet — not minimalist for aesthetics, but minimal because every element earns its place. You don't trend-chase. You plant things and watch them grow.`,
+    nextA: { title: 'Go Deeper in a Strategy Session', desc: 'Ready to map out what Forest brand direction looks like in practice? Let\'s explore your visual language together.', tag: 'Journey 01 · $300' },
+    nextB: { title: 'Build Your Full Brand World', desc: 'Let\'s build your complete Forest world — the visual identity, content strategy, and brand bible your brand deserves.', tag: 'Journey 03 · $2,200' }
+  },
+  A: {
+    name: 'THE ATELIER',
+    color: '#2C2C2C',
+    nameColor: '#D4C5A9',
+    essence: ['Precise.', 'Effortless.', 'Inevitable.'],
+    palette: {
+      swatches: ['#1C1C1C','#8B7D6B','#D4C5A9','#F0EDE6','#9B8E7A'],
+      desc: 'Near-black, warm taupe, aged ivory, bone white, brushed sand — your palette is restraint made beautiful.'
+    },
+    moodTiles: [
+      { bg: '#1C1C1C', label: 'Ink' },
+      { bg: '#8B7D6B', label: 'Warm taupe' },
+      { bg: '#D4C5A9', label: 'Aged ivory' },
+      { bg: '#F0EDE6', label: 'Bone' },
+      { bg: '#9B8E7A', label: 'Brushed sand' },
+    ],
+    content: `Your brand is built on <strong>the power of restraint — the belief that the right thing, done precisely, needs nothing added</strong>. Think: one perfect piece on a white shelf, editorial photography with deliberate negative space, packaging that feels heavier than it looks. Your content is curated, not frequent. You post when you have something real to say. Every visual decision is intentional, and your audience feels that.`,
+    nextA: { title: 'Go Deeper in a Strategy Session', desc: 'Let\'s define exactly what Atelier precision looks like for your brand — visually, editorially, and strategically.', tag: 'Journey 01 · $300' },
+    nextB: { title: 'Build Your Full Brand World', desc: 'Your brand deserves a visual identity as refined as its vision. Let\'s build it properly.', tag: 'Journey 03 · $2,200' }
+  },
+  O: {
+    name: 'THE OCEAN',
+    color: '#3A7D9C',
+    nameColor: '#7EC8E3',
+    essence: ['Free.', 'Expansive.', 'Luminous.'],
+    palette: {
+      swatches: ['#3A7D9C','#A8D4E6','#E8E0D0','#6BA8C0','#F2EDE0'],
+      desc: 'Ocean blue, soft aqua, bleached taupe, sandy white, pale horizon — your palette is light on water.'
+    },
+    moodTiles: [
+      { bg: '#3A7D9C', label: 'Deep water' },
+      { bg: '#A8D4E6', label: 'Soft aqua' },
+      { bg: '#E8E0D0', label: 'Bleached sand' },
+      { bg: '#6BA8C0', label: 'Horizon' },
+      { bg: '#F2EDE0', label: 'Salt air' },
+    ],
+    content: `Your brand breathes. It makes people feel like they've opened a window. Think: <strong>light-drenched photography, easy movement, the sense that your product makes life feel more open</strong>. Your content isn't about perfection — it's about feeling. Skin in sunlight, things used and loved, the uncomplicated joy of being alive in your body. You're not aspirational in a distant way. You're aspirational in a way that feels immediately possible.`,
+    nextA: { title: 'Go Deeper in a Strategy Session', desc: 'Let\'s define what Ocean direction means for your specific brand — from your photo style to your content cadence.', tag: 'Journey 01 · $300' },
+    nextB: { title: 'Build Your Full Brand World', desc: 'Ready to build a complete brand identity that feels as free and clear as the world you live in?', tag: 'Journey 03 · $2,200' }
+  },
+  C: {
+    name: 'THE CITY',
+    color: '#1A1A2E',
+    nameColor: '#E8C547',
+    essence: ['Bold.', 'Directional.', 'Now.'],
+    palette: {
+      swatches: ['#1A1A1A','#2D2D2D','#E8C547','#C0392B','#F5F5F0'],
+      desc: 'Near-black, slate, sharp gold, a single electric accent, clean white — your palette is contrast and intention.'
+    },
+    moodTiles: [
+      { bg: '#1A1A1A', label: 'Midnight' },
+      { bg: '#2D2D2D', label: 'Slate' },
+      { bg: '#E8C547', label: 'Electric gold' },
+      { bg: '#C0392B', label: 'Signal red' },
+      { bg: '#F5F5F0', label: 'Clean white' },
+    ],
+    content: `Your brand doesn't wait. It moves, it decides, it shows up with a point of view. Think: <strong>bold type, tight crops, high-contrast photography, campaigns that feel like statements</strong>. Your content is sharp and specific — it takes a position. You're not for everyone and you know it. Your audience is ambitious, tasteful, and moving fast alongside you. Every post should feel like a declaration, not a question.`,
+    nextA: { title: 'Go Deeper in a Strategy Session', desc: 'Let\'s sharpen exactly what City energy looks like in your brand — your visual tone, campaign direction, and content voice.', tag: 'Journey 01 · $300' },
+    nextB: { title: 'Build Your Full Brand World', desc: 'Ready to build a brand as bold and directional as your vision? Let\'s make it real.', tag: 'Journey 03 · $2,200' }
+  }
+};
+
+let current = 0;
+let answers = {};
+let scores = { S: 0, F: 0, A: 0, O: 0, C: 0 };
+
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function updateProgress(q) {
+  const pct = (q / questions.length) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+}
+
+function startQuiz() {
+  current = 0;
+  answers = {};
+  scores = { S:0, F:0, A:0, O:0, C:0 };
+  renderQuestion();
+  showScreen('screen-question');
+  updateProgress(0);
+}
+
+function renderQuestion() {
+  const q = questions[current];
+  document.getElementById('qCounter').textContent = `Question ${current + 1} of ${questions.length}`;
+  document.getElementById('qText').textContent = q.text;
+
+  const letters = ['A','B','C','D','E'];
+  const container = document.getElementById('optionsContainer');
+  container.innerHTML = '';
+
+  q.options.forEach((opt, i) => {
+    const div = document.createElement('div');
+    div.className = 'option' + (answers[current] === i ? ' selected' : '');
+    div.innerHTML = `<span class="option-letter">${letters[i]}</span><span class="option-text">${opt.text}</span>`;
+    div.onclick = () => selectOption(i);
+    container.appendChild(div);
+  });
+
+  const btnNext = document.getElementById('btnNext');
+  btnNext.classList.toggle('enabled', answers[current] !== undefined);
+  document.getElementById('btnBack').style.visibility = current === 0 ? 'hidden' : 'visible';
+}
+
+function selectOption(i) {
+  answers[current] = i;
+  document.querySelectorAll('.option').forEach((el, idx) => {
+    el.classList.toggle('selected', idx === i);
+  });
+  document.getElementById('btnNext').classList.add('enabled');
+}
+
+function nextQuestion() {
+  if (answers[current] === undefined) return;
+  scores[questions[current].options[answers[current]].world]++;
+  updateProgress(current + 1);
+
+  if (current < questions.length - 1) {
+    current++;
+    renderQuestion();
+  } else {
+    showCalculating();
+  }
+}
+
+function prevQuestion() {
+  if (current === 0) return;
+  // undo score for current if answered
+  if (answers[current] !== undefined) {
+    scores[questions[current].options[answers[current]].world]--;
+  }
+  current--;
+  renderQuestion();
+  updateProgress(current);
+}
+
+function showCalculating() {
+  showScreen('screen-calculating');
+  document.getElementById('progressBar').style.width = '100%';
+  setTimeout(() => showScreen('screen-email'), 2800);
+}
+
+function submitEmail() {
+  const name = document.getElementById('egName').value.trim();
+  const email = document.getElementById('egEmail').value.trim();
+  if (!name || !email || !email.includes('@')) {
+    const btn = document.querySelector('.eg-btn');
+    btn.textContent = 'Please fill in both fields';
+    setTimeout(() => btn.textContent = 'Reveal My World →', 2000);
+    return;
+  }
+  // Submit to MailerLite
+  const form = new FormData();
+  form.append('fields[email]', email);
+  form.append('fields[name]', name);
+  form.append('ml-submit', '1');
+  form.append('anticsrf', 'true');
+  fetch('https://assets.mailerlite.com/jsonp/2156591/forms/183440625384818168/subscribe', {
+    method: 'POST',
+    body: form,
+    mode: 'no-cors'
+  }).catch(() => {}); // silently continue even if blocked by cors
+  showResult();
+}
+
+function getTopWorld() {
+  return Object.entries(scores).sort((a,b) => b[1]-a[1])[0][0];
+}
+
+function showResult() {
+  const world = getTopWorld();
+  const data = WORLDS[world];
+  buildResult(data);
+  showScreen('screen-result');
+}
+
+function buildResult(data) {
+  const container = document.getElementById('resultContent');
+
+  const swatchesHtml = data.palette.swatches.map(c =>
+    `<div class="swatch" style="background:${c}"></div>`
+  ).join('');
+
+  const tilesHtml = data.moodTiles.map(t =>
+    `<div class="mood-tile" style="background:${t.bg}"><span class="mood-tile-label">${t.label}</span></div>`
+  ).join('');
+
+  container.innerHTML = `
+    <div class="result-eyebrow">Your brand lives in</div>
+    <div class="result-lives-in">The World of</div>
+    <div class="result-world-name" style="color:${data.nameColor}">${data.name}</div>
+    <div class="result-divider"></div>
+
+    <div class="result-grid">
+      <div class="result-card">
+        <div class="result-card-label">Your 3-Word Essence</div>
+        <div class="essence-words">
+          ${data.essence.map(w => `<div class="essence-word">${w}</div>`).join('')}
+        </div>
+      </div>
+
+      <div class="result-card">
+        <div class="result-card-label">Color Direction</div>
+        <div class="palette-swatches">${swatchesHtml}</div>
+        <div class="palette-desc">${data.palette.desc}</div>
+      </div>
+
+      <div class="mood-board">
+        <div class="result-card-label">Mood Direction</div>
+        <div class="mood-tiles">${tilesHtml}</div>
+      </div>
+
+      <div class="result-card content-full">
+        <div class="result-card-label">What This Means for Your Content</div>
+        <div class="content-body">${data.content}</div>
+      </div>
+    </div>
+
+    <div class="next-steps">
+      <div class="next-steps-title">Ready to go deeper?</div>
+      <div class="next-steps-options">
+        <a href="${CALENDLY}" target="_blank" class="next-option">
+          <span class="next-option-tag">${data.nextA.tag}</span>
+          <div class="next-option-title">${data.nextA.title}</div>
+          <div class="next-option-desc">${data.nextA.desc}</div>
+          <span class="next-option-cta">Book Session →</span>
+        </a>
+        <a href="${CALENDLY}" target="_blank" class="next-option">
+          <span class="next-option-tag">${data.nextB.tag}</span>
+          <div class="next-option-title">${data.nextB.title}</div>
+          <div class="next-option-desc">${data.nextB.desc}</div>
+          <span class="next-option-cta">Apply Now →</span>
+        </a>
+      </div>
+    </div>
+
+    <button class="retake-btn" onclick="startQuiz()">↩ Retake the quiz</button>
+  `;
+}
+</script>
+</body>
+</html>
